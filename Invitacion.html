@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>San Valentín 💘</title>
+    <style>
+        :root {
+            --bg1: #0f1226;
+            --bg2: #1b2a52;
+            --card: rgba(255, 255, 255, 0.08);
+            --stroke: rgba(255, 255, 255, 0.18);
+            --text: rgba(255, 255, 255, 0.92);
+            --muted: rgba(255, 255, 255, 0.70);
+            --pink: #ff5aa5;
+            --pink2: #ff7ac3;
+            --red: #ff3b3b;
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            background: radial-gradient(1200px 800px at 30% 20%, #243a7a 0%, var(--bg1) 45%, #090a14 100%);
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        .bg-hearts {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            filter: blur(0.2px);
+            opacity: 0.9;
+        }
+
+        .wrap {
+            position: relative;
+            height: 100%;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: min(920px, 100%);
+            background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.05));
+            border: 1px solid var(--stroke);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            padding: 26px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 22px;
+            align-items: center;
+        }
+
+        @media (max-width: 860px) {
+            .card {
+                grid-template-columns: 1fr;
+                padding: 22px;
+            }
+        }
+
+        .left {
+            display: grid;
+            gap: 14px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff, var(--pink));
+            box-shadow: 0 0 18px rgba(255, 90, 165, 0.75);
+            animation: pulse 1.6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) }
+            50% { transform: scale(1.25) }
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(28px, 4vw, 44px);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+        }
+
+        .highlight {
+            background: linear-gradient(90deg, var(--pink), #ffd1ea);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            margin: 0;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.5;
+            max-width: 52ch;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .btn {
+            border: 1px solid rgba(255,255,255,0.16);
+            background: rgba(255,255,255,0.08);
+            color: var(--text);
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.12s ease, background 0.12s ease, border 0.12s ease;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255,255,255,0.10);
+            border-color: rgba(255,255,255,0.22);
+        }
+
+        .btn-primary {
+            border-color: rgba(255, 90, 165, 0.40);
+            background: linear-gradient(180deg, rgba(255,90,165,0.38), rgba(255,90,165,0.18));
+            box-shadow: 0 10px 30px rgba(255, 90, 165, 0.18);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.01);
+        }
+
+        .tiny {
+            font-size: 12px;
+            color: rgba(255,255,255,0.65);
+            margin-top: 2px;
+        }
+
+        .right {
+            display: grid;
+            place-items: center;
+            position: relative;
+            min-height: 360px;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.18);
+            border: 1px solid rgba(255,255,255,0.10);
+            overflow: hidden;
+        }
+
+        .shine {
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.20), rgba(255,255,255,0) 55%);
+            transform: rotate(18deg);
+            animation: shine 4.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shine {
+            0%, 100% { transform: translateX(-2%) rotate(18deg) }
+            50% { transform: translateX(2%) rotate(18deg) }
+        }
+
+        .float-heart {
+            position: absolute;
+            left: 50%;
+            top: 18%;
+            width: 110px;
+            height: 110px;
+            transform: translateX(-50%);
+            filter: drop-shadow(0 12px 24px rgba(255, 90, 165, 0.30));
+            animation: floaty 2.6s ease-in-out infinite;
+        }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateX(-50%) translateY(0) rotate(-6deg) }
+            50% { transform: translateX(-50%) translateY(-12px) rotate(6deg) }
+        }
+
+        .answer {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 22px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.00), rgba(0,0,0,0.28));
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+
+        .answer.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .answer-card {
+            width: min(420px, 92%);
+            border-radius: 22px;
+            border: 1px solid rgba(255,255,255,0.16);
+            background: rgba(255,255,255,0.10);
+            box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+            backdrop-filter: blur(10px);
+            padding: 18px;
+            text-align: center;
+            display: grid;
+            gap: 10px;
+        }
+
+        .answer-card h2 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: -0.01em;
+        }
+
+        .answer-card p {
+            margin: 0;
+            color: rgba(255,255,255,0.72);
+            line-height: 1.4;
+            font-size: 14px;
+        }
+
+        .confetti {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .c {
+            position: absolute;
+            top: -20px;
+            font-size: 18px;
+            opacity: 0.9;
+            animation: fall linear forwards;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25));
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        .snoopy {
+            width: min(340px, 80%);
+            height: auto;
+            transform-origin: 50% 70%;
+            animation: bob 2.2s ease-in-out infinite;
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(2px) }
+            50% { transform: translateY(-8px) }
+        }
+
+        .paw {
+            transform-origin: 78% 52%;
+            animation: wave 1.1s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(6deg) }
+            50% { transform: rotate(-18deg) }
+        }
+
+        .blink {
+            transform-origin: 50% 50%;
+            animation: blink 5.2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 94%, 100% { transform: scaleY(1) }
+            95%, 97% { transform: scaleY(0.05) }
+        }
+
+        .msg {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            color: rgba(255,255,255,0.72);
+            font-size: 12px;
+        }
+
+        .kbd {
+            padding: 6px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.14);
+            background: rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.86);
+        }
+    </style>
+</head>
+<body>
+    <svg class="bg-hearts" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff5aa5" stop-opacity="0.25" />
+                <stop offset="1" stop-color="#7c7bff" stop-opacity="0.10" />
+            </linearGradient>
+        </defs>
+        <g fill="url(#g)">
+            <path d="M160 170c-40-55-120 5-65 75 35 45 65 55 65 55s30-10 65-55c55-70-25-130-65-75z" opacity="0.55"/>
+            <path d="M980 160c-44-62-130 8-70 86 37 49 70 60 70 60s33-11 70-60c60-78-26-148-70-86z" opacity="0.35"/>
+            <path d="M240 560c-48-70-140 10-78 98 42 58 78 70 78 70s36-12 78-70c62-88-30-168-78-98z" opacity="0.22"/>
+            <path d="M920 560c-42-60-124 8-67 82 36 49 67 59 67 59s31-10 67-59c57-74-25-142-67-82z" opacity="0.22"/>
+        </g>
+    </svg>
+
+    <div class="wrap">
+        <div class="card">
+            <div class="left">
+                <div class="badge">
+                    <span class="dot"></span>
+                    <span>Invitación especial 💌</span>
+                </div>
+
+                <h1>
+                    ¿Quieres ser mi <span class="highlight">San Valentín</span>, Manu?
+                </h1>
+
+                <p class="sub">
+                    Prometo risas, detalles y un montón de cariño.  
+                    (Y este perrito te está saludando con todo el amor del mundo)
+                </p>
+
+                <div class="actions">
+                    <button class="btn btn-primary" id="yes">
+                        💖 Sí
+                    </button>
+                    <button class="btn" id="no">
+                        🙈 No (mentira)
+                    </button>
+                </div>
+
+                <div class="tiny">
+                    Tip: presiona <span class="kbd">Y</span> para decir que sí
+                </div>
+            </div>
+
+            <div class="right">
+                <div class="shine"></div>
+
+                <svg class="float-heart" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="h" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#ff5aa5" />
+                            <stop offset="1" stop-color="#ff7ac3" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#h)" d="M60 104s-28-11-42-28C2 58 10 36 30 34c11-1 21 6 30 18 9-12 19-19 30-18 20 2 28 24 12 42-14 17-42 28-42 28z"/>
+                </svg>
+
+                <svg class="snoopy" viewBox="0 0 420 420" role="img" aria-label="Animación perrito estilo Snoopy saludando">
+                    <g>
+                        <ellipse cx="210" cy="320" rx="120" ry="22" fill="rgba(0,0,0,0.28)"/>
+                        <g>
+                            <path d="M110 230c0-70 60-125 135-125s135 55 135 125-60 120-135 120S110 300 110 230z" fill="#fff" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+                            <path d="M230 145c-52 0-95 38-100 88 18-12 41-19 67-19 52 0 94 27 108 67 13-14 21-33 21-54 0-45-43-82-96-82z" fill="rgba(255,255,255,0.45)"/>
+                            <path d="M320 210c18 0 34-14 34-32 0-44-48-88-104-88-40 0-76 18-92 46 14-8 32-12 52-12 44 0 80 22 80 48 0 21 13 38 30 38z" fill="#fff" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+                            <path d="M342 210c20 0 38-16 38-38 0-48-56-92-124-92-52 0-98 26-114 64" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M300 246c0 26-30 48-67 48s-67-22-67-48 30-48 67-48 67 22 67 48z" fill="#fff" stroke="#111" stroke-width="6"/>
+                            <g class="blink">
+                                <ellipse cx="205" cy="222" rx="10" ry="14" fill="#111"/>
+                                <ellipse cx="262" cy="222" rx="10" ry="14" fill="#111"/>
+                            </g>
+                            <ellipse cx="320" cy="246" rx="18" ry="14" fill="#111"/>
+                            <path d="M222 266c14 12 34 12 48 0" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M136 248c-24 10-36 34-26 56 10 22 38 28 62 14" fill="#fff" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M150 252c-26-34-56-34-64-2-8 32 16 62 52 64" fill="#111" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+                            <path d="M188 318c-8 24 10 44 34 44s42-20 34-44" fill="#fff" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M280 304c24 6 40 26 38 50-2 18-14 32-30 38" fill="#fff" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+                            <g class="paw">
+                                <path d="M304 280c34-8 66 8 78 34 12 26 0 56-30 70" fill="#fff" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+                                <path d="M358 286c10 4 16 14 14 26-2 10-10 18-20 20" fill="#fff" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+
+                <div class="msg">
+                    <span>Si ella toca “Sí”, cae lluvia de corazones 💘</span>
+                    <span class="kbd">Y</span>
+                </div>
+
+                <div class="answer" id="answer">
+                    <div class="answer-card">
+                        <h2>¡Yaaaay! 💖</h2>
+                        <p>
+                            Manu, ya estás oficialmente invitada a ser mi San Valentín 🥹  
+                            Te quiero muchísimo
+                        </p>
+                        <button class="btn btn-primary" id="again">Otra lluvia de corazones ✨</button>
+                    </div>
+                    <div class="confetti" id="confetti"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const $ = s => document.querySelector(s)
+
+        const yes = $("#yes")
+        const no = $("#no")
+        const answer = $("#answer")
+        const confetti = $("#confetti")
+        const again = $("#again")
+
+        const rain = () => {
+            confetti.innerHTML = ""
+            const count = 46
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement("div")
+                el.className = "c"
+                el.textContent = Math.random() > 0.5 ? "💖" : "💘"
+                const left = Math.random() * 100
+                const dur = 1.8 + Math.random() * 1.6
+                const delay = Math.random() * 0.25
+                const size = 14 + Math.floor(Math.random() * 16)
+                el.style.left = left + "vw"
+                el.style.animationDuration = dur + "s"
+                el.style.animationDelay = delay + "s"
+                el.style.fontSize = size + "px"
+                el.style.opacity = 0.85 + Math.random() * 0.15
+                confetti.appendChild(el)
+            }
+        }
+
+        const showYes = () => {
+            answer.classList.add("show")
+            rain()
+        }
+
+        yes.addEventListener("click", showYes)
+
+        again.addEventListener("click", rain)
+
+        no.addEventListener("click", () => {
+            no.textContent = "🙈 Ok, entonces... Sí"
+            no.style.transform = "translateY(-2px) scale(1.01)"
+            setTimeout(showYes, 450)
+        })
+
+        window.addEventListener("keydown", e => {
+            const k = (e.key || "").toLowerCase()
+            k === "y" && showYes()
+        })
+    </script>
+</body>
+</html>
